@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /process
+Disallow: /result
+
+Sitemap: https://YOUR-DOMAIN.example/sitemap.xml

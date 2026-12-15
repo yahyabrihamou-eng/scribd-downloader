@@ -1,0 +1,20 @@
+{
+  "name": "scribd-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler pages dev",
+    "migrate:local": "wrangler d1 migrations apply scribd-downloader-db --local",
+    "migrate:remote": "wrangler d1 migrations apply scribd-downloader-db --remote",
+    "smoke": "node scripts/smoke.mjs",
+    "deploy": "wrangler pages deploy",
+    "deploy:cleanup": "wrangler deploy --config workers/cleanup/wrangler.toml",
+    "set-domain": "node scripts/set-domain.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

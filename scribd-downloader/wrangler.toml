@@ -1,0 +1,20 @@
+# Cloudflare Pages project (static site in /public + API in /functions)
+name = "scribd-downloader"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scribd-downloader-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"   # printed by: npx wrangler d1 create scribd-downloader-db
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "scribd-downloader-files"
+
+[vars]
+RATE_JOBS_PER_HOUR = "10"
+RATE_DOWNLOADS_PER_HOUR = "30"
+RATE_CONTACT_PER_HOUR = "5"
+MAX_CONCURRENT_JOBS = "25"
+# Secrets (ADMIN_PASSWORD, SESSION_SECRET) are NOT stored here. See docs/DATABASE-STORAGE-SECRETS.md

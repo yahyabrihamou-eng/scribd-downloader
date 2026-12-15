@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.example/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://YOUR-DOMAIN.example/about</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://YOUR-DOMAIN.example/contact</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://YOUR-DOMAIN.example/privacy</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://YOUR-DOMAIN.example/terms</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+</urlset>

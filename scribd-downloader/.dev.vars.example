@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development (never commit .dev.vars)
+ADMIN_PASSWORD=change-me-to-a-long-passphrase
+SESSION_SECRET=replace-with-64-random-hex-characters-0123456789abcdef0123456789abcdef
+# LOCAL TESTING ONLY: lets the server fetch from localhost. NEVER set this in production.
+# ALLOW_PRIVATE_FETCH=true
+
+# Optional Scribd renderer service (required for Scribd preview-to-PDF jobs)
+SCRIBD_RENDERER_URL=https://your-renderer-service.example.com
+SCRIBD_RENDERER_TOKEN=use-the-same-long-random-token-as-renderer

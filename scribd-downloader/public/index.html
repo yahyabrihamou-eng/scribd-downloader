@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribd Downloader – Check Scribd links and get PDF download links</title>
+<meta name="description" content="Paste a Scribd document link or a direct PDF link. We check it, process openly available PDFs and give you a secure download link. Fast, free and private.">
+<link rel="canonical" href="https://YOUR-DOMAIN.example/">
+<!-- Future languages: add <link rel="alternate" hreflang="fr" href="https://YOUR-DOMAIN.example/fr/"> and hreflang="ar" here -->
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scribd Downloader – Check Scribd links and get PDF download links">
+<meta property="og:description" content="Paste a Scribd document link or a direct PDF link. We check it, process openly available PDFs and give you a secure download link. Fast, free and private.">
+<meta property="og:url" content="https://YOUR-DOMAIN.example/">
+<meta property="og:image" content="https://YOUR-DOMAIN.example/logo.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Scribd Downloader","url":"https://YOUR-DOMAIN.example/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can this site download any Scribd document?","acceptedAnswer":{"@type":"Answer","text":"No. Scribd does not offer a public API for downloading documents, and this site does not bypass logins, subscriptions or protections. For a Scribd link it checks the address, shows the document details when available and sends you to the official Scribd page, where the uploader’s download option applies."}},{"@type":"Question","name":"Which files can be processed and turned into a download link?","acceptedAnswer":{"@type":"Answer","text":"Direct links to PDF files that are publicly reachable without a login, for example public-domain or openly licensed documents. The file is checked to be a real PDF before it is offered to you."}},{"@type":"Question","name":"How long are files kept?","acceptedAnswer":{"@type":"Answer","text":"Only briefly. Processed files are deleted automatically, by default after 60 minutes."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The service is supported by advertising that never blocks the download button."}}]}]</script>
+<script src="/js/i18n.js" defer></script>
+<script src="/js/app.js" defer></script>
+<script src="/js/home.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt=""><span data-setting="site_name">Scribd Downloader</span></a>
+  <nav class="main" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="narrow">
+  <h1>Scribd Downloader</h1>
+  <p class="lead">Paste a Scribd document link or a direct PDF link. We check it and give you a clean, secure download link when the file is openly available.</p>
+  <form id="start-form" class="card" novalidate>
+    <label class="sr" for="url">Document link</label>
+    <div class="form-row">
+      <input id="url" name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.scribd.com/document/123456/…  or  https://example.org/file.pdf" required>
+      <button id="start-btn" class="btn" type="submit">Start</button>
+    </div>
+    <label class="check"><input id="confirm" type="checkbox"><span>I confirm I have the right to download this file (it is mine, public domain, openly licensed, or I have permission).</span></label>
+    <div id="form-msg" class="msg err" role="alert" hidden></div>
+  </form>
+  <div id="ads-home" class="ad-slot" hidden><small>Advertisement</small></div>
+</div></section>
+<div class="wrap">
+<section class="block"><h2>How it works</h2>
+<ol class="steps">
+  <li><b>1</b><br><strong>Paste a link</strong><br>A Scribd document page or a direct link to a PDF.</li>
+  <li><b>2</b><br><strong>We check it</strong><br>The link is validated. PDFs are fetched, size-limited and verified.</li>
+  <li><b>3</b><br><strong>Get your file</strong><br>Download the PDF, or open the official Scribd page for Scribd documents.</li>
+</ol></section>
+<section class="block"><h2>What is and isn’t supported</h2>
+<p>This service only handles content you are allowed to use. It never signs in on your behalf, never bypasses paywalls or subscriptions, and does not copy protected Scribd pages. Scribd links lead you to the official Scribd page; direct PDF links are processed here.</p></section>
+<section class="block"><h2>Frequently asked questions</h2>
+<details><summary>Can this site download any Scribd document?</summary><p>No. Scribd does not offer a public API for downloading documents, and this site does not bypass logins, subscriptions or protections. For a Scribd link it checks the address, shows the document details when available and sends you to the official Scribd page, where the uploader’s download option applies.</p></details>
+<details><summary>Which files can be processed and turned into a download link?</summary><p>Direct links to PDF files that are publicly reachable without a login, for example public-domain or openly licensed documents. The file is checked to be a real PDF before it is offered to you.</p></details>
+<details><summary>How long are files kept?</summary><p>Only briefly. Processed files are deleted automatically, by default after 60 minutes.</p></details>
+<details><summary>Is it free?</summary><p>Yes. The service is supported by advertising that never blocks the download button.</p></details>
+</section></div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
+  <p>Not affiliated with, endorsed by or sponsored by Scribd, Inc. Scribd is a trademark of its owner. You are responsible for having the right to download any file you process.</p>
+</div></footer>
+</body>
+</html>

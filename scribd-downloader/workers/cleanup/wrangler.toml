@@ -1,0 +1,16 @@
+# Scheduled cleanup Worker (Cloudflare Pages cannot run cron triggers itself)
+name = "scribd-downloader-cleanup"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scribd-downloader-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"   # same id as in ../../wrangler.toml
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "scribd-downloader-files"
