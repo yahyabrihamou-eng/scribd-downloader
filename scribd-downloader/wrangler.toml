@@ -8,9 +8,6 @@ binding = "DB"
 database_name = "scribd-downloader-db"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"   # printed by: npx wrangler d1 create scribd-downloader-db
 
-[[r2_buckets]]
-binding = "BUCKET"
-bucket_name = "scribd-downloader-files"
 
 [vars]
 RATE_JOBS_PER_HOUR = "10"

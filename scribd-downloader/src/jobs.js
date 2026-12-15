@@ -107,11 +107,8 @@ async function syncScribdRenderer(env, job) {
       const { maxBytes } = limitsFrom(settings);
       if (bytes.length > maxBytes) throw new Error(`The generated PDF exceeds the ${Math.round(maxBytes / 1048576)} MB file limit.`);
       const title = titleFromName(state.title || job.title || 'Scribd Document');
-      const key = `files/${job.id}.pdf`;
-      await setStatus(env, job.id, 'storing', 97);
-      await env.BUCKET.put(key, bytes, { httpMetadata: { contentType: 'application/pdf' }, customMetadata: { jobId: job.id } });
-      await env.DB.prepare("UPDATE jobs SET status = 'done', progress = 100, title = ?, size_bytes = ?, r2_key = ?, meta_source = 'renderer' WHERE id = ?")
-        .bind(title, bytes.length, key, job.id).run();
+      await env.DB.prepare("UPDATE jobs SET status = 'done', progress = 100, title = ?, size_bytes = ?, r2_key = NULL, meta_source = 'renderer' WHERE id = ?")
+        .bind(title, bytes.length, job.id).run();
       await bump(env.DB, 'completed');
     } else {
       const progress = Math.max(8, Math.min(88, Number(state.progress) || 8));
@@ -189,11 +186,10 @@ export async function runDirect(env, id, url, maxBytes, allowPrivate) {
     const disp = filenameFromContentDisposition(response.headers.get('content-disposition'));
     const title = titleFromName(disp || new URL(finalUrl).pathname.split('/').filter(Boolean).pop() || '');
 
-    await setStatus(env, id, 'storing', 85);
-    const key = `files/${id}.pdf`;
-    await env.BUCKET.put(key, bytes, { httpMetadata: { contentType: 'application/pdf' }, customMetadata: { jobId: id } });
-    await env.DB.prepare("UPDATE jobs SET status = 'done', progress = 100, title = ?, size_bytes = ?, r2_key = ? WHERE id = ?")
-      .bind(title, bytes.length, key, id).run();
+    // No-R2 mode: keep only job metadata in D1. The signed download endpoint
+    // redirects the visitor to this already-public PDF URL instead of storing a copy.
+    await env.DB.prepare("UPDATE jobs SET status = 'done', progress = 100, title = ?, size_bytes = ?, r2_key = NULL WHERE id = ?")
+      .bind(title, bytes.length, id).run();
     await bump(env.DB, 'completed');
   } catch (e) {
     let code = e.code, message = e.message;
@@ -225,7 +221,7 @@ export async function getJob(env, id) {
     expires_at: job.expires_at,
     error: job.status === 'failed' ? { code: job.error_code, message: job.error_message } : null,
   };
-  if (job.status === 'done' && job.r2_key) {
+  if (job.status === 'done' && ['direct','scribd'].includes(job.kind)) {
     const exp = Math.min(job.expires_at, now + 600);
     out.download_url = `/api/download/${job.id}?exp=${exp}&sig=${await signDownload(env.SESSION_SECRET, job.id, exp)}`;
   }
@@ -241,17 +237,27 @@ export async function downloadJob(env, ctx, request, id) {
   const rl = await rateLimit(env.DB, `dl:${iph}`, int(env.RATE_DOWNLOADS_PER_HOUR, 30), 3600);
   if (!rl.ok) return fail(429, 'rate_limited', 'Too many downloads. Please try again later.', { 'retry-after': String(rl.retryAfter) });
 
-  const job = await env.DB.prepare("SELECT title, r2_key, expires_at FROM jobs WHERE id = ? AND status = 'done' AND kind IN ('direct','scribd')").bind(id).first();
-  if (!job || !job.r2_key || job.expires_at < nowSec()) return fail(410, 'expired', 'This file has expired. Please start again.');
-  const obj = await env.BUCKET.get(job.r2_key);
-  if (!obj) return fail(410, 'expired', 'This file has expired. Please start again.');
+  const job = await env.DB.prepare("SELECT title, source_url, kind, expires_at FROM jobs WHERE id = ? AND status = 'done' AND kind IN ('direct','scribd')").bind(id).first();
+  if (!job || job.expires_at < nowSec()) return fail(410, 'expired', 'This file has expired. Please start again.');
 
   ctx.waitUntil(bump(env.DB, 'downloads').catch(() => {}));
-  const name = safeFilename(job.title);
-  return new Response(obj.body, {
+  if (job.kind === 'direct') {
+    // The source was URL-validated at job creation; no copy is stored by this service.
+    return Response.redirect(job.source_url, 302);
+  }
+  if (!env.SCRIBD_RENDERER_URL || !env.SCRIBD_RENDERER_TOKEN) {
+    return fail(503, 'renderer_not_configured', 'Scribd processing is not configured.');
+  }
+  const base = env.SCRIBD_RENDERER_URL.replace(/\/$/, '');
+  const upstream = await fetch(`${base}/jobs/${id}/file`, {
+    headers: { authorization: `Bearer ${env.SCRIBD_RENDERER_TOKEN}` },
+    signal: AbortSignal.timeout(60000),
+  });
+  if (!upstream.ok || !upstream.body) return fail(410, 'renderer_file_missing', 'The temporary result is no longer available. Please process the document again.');
+  const name = safeFilename(job.title || 'Scribd_Document');
+  return new Response(upstream.body, {
     headers: {
       'content-type': 'application/pdf',
-      'content-length': String(obj.size),
       'content-disposition': `attachment; filename="${asciiFallback(name)}"; filename*=UTF-8''${encodeURIComponent(name)}`,
       'cache-control': 'private, no-store',
       'x-content-type-options': 'nosniff',

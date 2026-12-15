@@ -9,7 +9,7 @@ export async function handle(request, env, ctx) {
   const method = request.method;
   try {
     if (path === '/api/health') return json({ ok: true });
-    if (!env.DB || !env.BUCKET) return fail(503, 'not_configured', 'Server storage is not configured yet.');
+    if (!env.DB) return fail(503, 'not_configured', 'D1 database is not configured yet.');
     if (!env.SESSION_SECRET || env.SESSION_SECRET.length < 32) return fail(503, 'not_configured', 'Server secrets are not configured yet.');
 
     if (method === 'POST' && path === '/api/jobs') {

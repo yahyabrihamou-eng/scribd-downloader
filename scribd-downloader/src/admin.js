@@ -45,10 +45,10 @@ export async function handleAdmin(request, env, path, method) {
       env.DB.prepare('SELECT COALESCE(SUM(jobs),0) jobs, COALESCE(SUM(completed),0) completed, COALESCE(SUM(failed),0) failed, COALESCE(SUM(downloads),0) downloads FROM stats_daily').first(),
       env.DB.prepare('SELECT day, jobs, completed, failed, downloads FROM stats_daily ORDER BY day DESC LIMIT 14').all(),
       env.DB.prepare("SELECT COUNT(*) n FROM jobs WHERE status IN ('queued','fetching','validating','storing') AND created_at > ?").bind(now - 900).first(),
-      env.DB.prepare('SELECT COUNT(*) n FROM jobs WHERE r2_key IS NOT NULL AND expires_at > ?').bind(now).first(),
+      env.DB.prepare("SELECT COUNT(*) n FROM jobs WHERE status = 'done' AND expires_at > ?").bind(now).first(),
       env.DB.prepare('SELECT COUNT(*) n FROM messages WHERE read = 0').first(),
     ]);
-    return json({ totals: tot, days: days.results, active_jobs: active.n, stored_files: stored.n, unread_messages: unread.n });
+    return json({ totals: tot, days: days.results, active_jobs: active.n, available_results: stored.n, unread_messages: unread.n });
   }
 
   if (path === '/api/admin/settings') {

@@ -1,4 +1,4 @@
-// Scheduled Worker: deletes expired files from R2 and prunes old rows every 15 minutes.
+// Scheduled Worker: prunes expired job metadata and rate limits every 15 minutes.
 import { cleanupExpired } from '../../src/cleanup.js';
 
 export default {

@@ -102,7 +102,7 @@ def render_document(url, job_id):
                         job["progress"] = 15 + int(((index + 1) / total) * 75)
                 pdf = img2pdf.convert(image_paths)
                 with LOCK:
-                    job.update({"status": "done", "progress": 100, "pdf": pdf, "title": title, "pages": total, "error": None})
+                    job.update({"status": "done", "progress": 100, "pdf": pdf, "title": title, "pages": total, "size_bytes": len(pdf), "error": None})
         finally:
             if browser:
                 browser.close()
@@ -152,7 +152,7 @@ def job_status(job_id: str, authorization: str = Header(default="")):
         job = JOBS.get(job_id)
         if not job:
             raise HTTPException(404, "Job not found or renderer restarted")
-        return {"id": job_id, "status": job["status"], "progress": job["progress"], "title": job["title"], "pages": job["pages"], "error": job["error"]}
+        return {"id": job_id, "status": job["status"], "progress": job["progress"], "title": job["title"], "pages": job["pages"], "size_bytes": len(job["pdf"]) if job.get("pdf") else 0, "error": job["error"]}
 
 
 @app.get("/jobs/{job_id}/file")
